@@ -1,0 +1,26 @@
+Boss_ID,Boss_Name,Health,Weakness,Location_ID,Faction_ID,Remembrance_ID
+1,Godrick the Grafted,6080,Physical Slash Lightning,1,1,1
+2,Rennala Queen of the Full Moon,3493,Physical Slash Bleed,2,2,2
+3,Starscourge Radahn,9572,Scarlet Rot Physical Pierce,3,3,3
+4,Regal Ancestor Spirit,6301,Fire Physical,4,4,4
+5,Astel Naturalborn of the Void,11000,Physical Pierce Slash,5,5,5
+6,Morgott the Omen King,10399,Physical Slash Bleed,6,6,6
+7,Rykard Lord of Blasphemy,30500,Serpent Hunter Physical,7,7,7
+8,Fire Giant,42000,Physical Slash Bleed,8,8,8
+9,Mohg Lord of Blood,18000,Physical Bleed Frostbite,9,9,9
+10,Malenia Blade of Miquella,33000,Fire Frostbite Bleed,10,10,10
+11,Maliketh the Black Blade,10600,Physical Pierce Frostbite,11,6,11
+12,Lichdragon Fortissax,12900,Physical Pierce Fire,12,11,12
+13,Hoarah Loux Warrior,7100,Physical Pierce Lightning,13,12,13
+14,Dragonlord Placidusax,26600,Physical Pierce Frostbite,14,13,14
+15,Elden Beast,22000,Physical Pierce Frostbite,15,6,15
+16,Divine Beast Dancing Lion,22600,Fire Bleed Physical,16,14,16
+17,Rellana Twin Moon Knight,29700,Lightning Physical Pierce,17,15,17
+18,Putrescent Knight,22000,Holy Physical,18,16,18
+19,Commander Gaius,33900,Physical Pierce Fire,19,15,19
+20,Scadutree Avatar,25000,Fire Physical,20,16,20
+21,Romina Saint of the Bud,35800,Fire Physical Pierce,21,17,21
+22,Midra Lord of Frenzied Flame,24000,Physical Pierce Bleed,22,18,22
+23,Metyr Mother of Fingers,34000,Physical Pierce Bleed,23,19,23
+24,Messmer the Impaler,39000,Physical Pierce Frostbite,24,15,24
+25,Promised Consort Radahn,46000,Physical Pierce Scarlet Rot,25,20,25
