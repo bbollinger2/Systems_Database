@@ -1,0 +1,157 @@
+-- CREATE DATABASE final
+-- BEGIN;
+
+
+-- CREATE TABLE IF NOT EXISTS public."Bosses"
+-- (
+--     "Boss_ID" integer NOT NULL,
+--     "Boss_Name" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+--     "Health" integer NOT NULL,
+--     "Weakness" character varying(50) COLLATE pg_catalog."default" NOT NULL,
+--     "Location_ID" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+--     "Faction_ID" integer NOT NULL,
+--     "Remembrance_ID" integer NOT NULL,
+--     CONSTRAINT "Bosses_pkey" PRIMARY KEY ("Boss_ID")
+-- );
+
+-- CREATE TABLE IF NOT EXISTS public."Factions"
+-- (
+--     "Faction_ID" integer NOT NULL,
+--     "Faction_Name" character varying COLLATE pg_catalog."default" NOT NULL,
+--     CONSTRAINT "Factions_pkey" PRIMARY KEY ("Faction_ID")
+-- );
+
+-- CREATE TABLE IF NOT EXISTS public."Locations"
+-- (
+--     "Location_ID" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+--     "Location_Name" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+--     "Region_ID" integer NOT NULL,
+--     CONSTRAINT "Locations_pkey" PRIMARY KEY ("Location_ID")
+-- );
+
+-- CREATE TABLE IF NOT EXISTS public."Regions"
+-- (
+--     "Region_ID" integer NOT NULL,
+--     "Region_Name" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+--     CONSTRAINT "Regions_pkey" PRIMARY KEY ("Region_ID")
+-- );
+
+-- CREATE TABLE IF NOT EXISTS public."Remembrances"
+-- (
+--     "Remembrance_ID" integer NOT NULL,
+--     "Remembrance_Name" character varying(100) COLLATE pg_catalog."default" NOT NULL,
+--     "Reward 1" character varying(50) COLLATE pg_catalog."default" NOT NULL,
+--     "Reward 1 Type" character varying(50) COLLATE pg_catalog."default" NOT NULL,
+--     "Reward 2" character varying(50) COLLATE pg_catalog."default" NOT NULL,
+--     "Reward 2 Type" character varying(50) COLLATE pg_catalog."default" NOT NULL,
+--     CONSTRAINT "Remembrances_pkey" PRIMARY KEY ("Remembrance_ID")
+-- );
+
+-- CREATE TABLE IF NOT EXISTS public."Lore"
+-- (
+--     "Boss_Name" character varying(100),
+--     "Origin" text,
+--     "History" text,
+--     "Family" text,
+--     "Relationships" text,
+--     "Lore_Significance" text,
+--     "Boss_ID" integer
+-- );
+
+-- CREATE TABLE IF NOT EXISTS public."Quests"
+-- (
+--     "Quest_Name" character varying(25),
+--     "Associated_NPC" character varying(25),
+--     "Related_Boss" character varying,
+--     "Connection" text,
+--     "Boss_ID" integer
+-- );
+
+-- ALTER TABLE IF EXISTS public."Bosses"
+--     ADD CONSTRAINT "Factions" FOREIGN KEY ("Faction_ID")
+--     REFERENCES public."Factions" ("Faction_ID") MATCH SIMPLE
+--     ON UPDATE NO ACTION
+--     ON DELETE NO ACTION
+--     NOT VALID;
+
+
+-- ALTER TABLE IF EXISTS public."Bosses"
+--     ADD CONSTRAINT "Locations" FOREIGN KEY ("Location_ID")
+--     REFERENCES public."Locations" ("Location_ID") MATCH SIMPLE
+--     ON UPDATE NO ACTION
+--     ON DELETE NO ACTION
+--     NOT VALID;
+
+
+-- ALTER TABLE IF EXISTS public."Bosses"
+--     ADD CONSTRAINT "Remembrances" FOREIGN KEY ("Remembrance_ID")
+--     REFERENCES public."Remembrances" ("Remembrance_ID") MATCH SIMPLE
+--     ON UPDATE NO ACTION
+--     ON DELETE NO ACTION
+--     NOT VALID;
+
+
+-- ALTER TABLE IF EXISTS public."Locations"
+--     ADD CONSTRAINT "Locations_Region_ID_fkey" FOREIGN KEY ("Region_ID")
+--     REFERENCES public."Regions" ("Region_ID") MATCH SIMPLE
+--     ON UPDATE NO ACTION
+--     ON DELETE NO ACTION
+--     NOT VALID;
+
+
+-- ALTER TABLE IF EXISTS public."Lore"
+--     ADD CONSTRAINT boss_lore FOREIGN KEY ("Boss_ID")
+--     REFERENCES public."Bosses" ("Boss_ID") MATCH SIMPLE
+--     ON UPDATE NO ACTION
+--     ON DELETE NO ACTION
+--     NOT VALID;
+
+
+-- ALTER TABLE IF EXISTS public."Quests"
+--     ADD CONSTRAINT "Quest_log" FOREIGN KEY ("Boss_ID")
+--     REFERENCES public."Bosses" ("Boss_ID") MATCH SIMPLE
+--     ON UPDATE NO ACTION
+--     ON DELETE NO ACTION
+--     NOT VALID;
+
+-- END;
+
+
+
+-- Queries 
+
+
+
+-- Query 1
+
+-- INSERT INTO "Quests"("Quest_Name", "Associated_NPC", "Related_Boss", "Connection", "Boss_ID")
+-- VALUES ('Ranni the Witch Questline', 'Ranni the Witch', 'Astel Naturalborn of the Void',
+-- 'Defeat Astel to access the Moonlight Altar for Ranni', 5)
+
+-- Explanation: This will add the data to the Quests table.
+
+-- Query 2
+
+-- SELECT * FROM "Bosses"
+-- LEFT JOIN "Quests"
+-- ON "Bosses"."Boss_ID" = "Quests"."Boss_ID"
+
+-- Explanation: This will show all the data in the Bosses table and the relevant data on the Quests table
+
+-- Query 3
+
+-- SELECT COUNT(*) FROM "Bosses"
+
+-- Explanation: This will tell you how many rows there are in the Bosses table
+
+-- Query 4
+
+-- SELECT "History" FROM "Lore" WHERE "Boss_ID" = 5
+
+-- Explanation: This will display the history of Astel because his ID is 5
+
+-- Query 5
+
+-- SELECT * FROM "Bosses"
+
+-- Explanation: This will display all the data on the table Bosses
